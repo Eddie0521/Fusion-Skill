@@ -11,6 +11,7 @@ User experience is the highest priority. The skill should make complex tasks fee
 * Keep the public trigger description broad enough for explicit Fusion requests and complex multi-perspective work.
 * Encode the core Fusion behavior as a strict workflow: route, fan out, collect, judge comparatively, synthesize, and degrade gracefully.
 * Preserve OpenRouter's publicly documented distinction between panel responses, judge analysis, and outer-model final synthesis.
+* Keep model selection provider-agnostic: default to the current model, honor user-specified panel models when the host agent runtime supports them, and clearly degrade when requested models are unavailable.
 * Use references for detailed OpenRouter behavior, judge schema, and subagent prompt templates.
 * Avoid claiming exact parity with private OpenRouter internals; claim high-fidelity alignment with public behavior.
 

@@ -13,7 +13,7 @@ Run a high-fidelity OpenRouter Fusion-style orchestration pattern inside Codex:
 route -> fan out -> collect -> judge comparatively -> synthesize final answer
 ```
 
-The current model is the router, judge, and final synthesizer. Panel subagents answer independently. The judge compares panel responses and extracts consensus, contradictions, partial coverage, unique insights, and blind spots before the current model writes the final user-facing answer.
+The current model is the router, judge, and final synthesizer by default. Panel subagents answer independently. By default, panel subagents inherit the current model; when the user names panel models, use those models if the host agent runtime supports model selection. The judge compares panel responses and extracts consensus, contradictions, partial coverage, unique insights, and blind spots before the current model writes the final user-facing answer.
 
 This skill mirrors OpenRouter's publicly documented behavior, not private internal prompts or routing code. Do not claim exact parity with unpublished OpenRouter internals.
 
@@ -22,6 +22,7 @@ This skill mirrors OpenRouter's publicly documented behavior, not private intern
 Read only the files needed for the task:
 
 * Read `references/panel-templates.md` before running a panel. It contains task packets, panel roles, subagent prompts, and judge schemas.
+* Read `references/model-selection.md` whenever the user names models, asks for a cheaper/faster/stronger panel, or runs this skill outside Codex.
 * Read `references/openrouter-fusion.md` when the user asks about OpenRouter parity, API details, failure behavior, recursion protection, or why this workflow works.
 
 ## Use Decision
@@ -59,6 +60,8 @@ min_panel_size: 2
 max_panel_size: 8
 judge: current_model
 final_synthesizer: current_model
+panel_models: inherit_current_model
+model_selection: honor_user_request_when_supported
 subagent_independence: strict
 subagent_parallelism: required_when_available
 recursion_depth: 1
@@ -83,19 +86,25 @@ If subagent tools are not already exposed and `tool_search` is available, search
    * For research, coding, product, or paper review tasks, use the matching panel from `references/panel-templates.md`.
    * Keep the panel small unless the task is broad enough to justify more cost and latency.
 
-4. Spawn panel subagents in parallel when available.
+4. Resolve panel models.
+   * If the user did not specify models, let every panel subagent inherit the current model.
+   * If the user specified one model, use that model for the default panel size.
+   * If the user specified multiple models, use those models as the panel; preserve the user order unless the host runtime requires another mapping.
+   * Read `references/model-selection.md` for provider-agnostic mapping and degradation rules.
+
+5. Spawn panel subagents in parallel when available.
    * Use independent prompts.
-   * Prefer no model override unless the user requested one or the tool requires it.
+   * Prefer no model override unless the user requested one, the host runtime requires one, or the resolved model plan requires one.
    * Use `fork_context=false` by default to reduce cross-contamination; pass only the task packet.
    * Use `fork_context=true` only when the panel needs substantial local conversation or repo context that cannot be compactly restated.
    * For coding edits, split disjoint write scopes. Otherwise keep panel work read-only and let the main agent integrate.
 
-5. Collect responses.
+6. Collect responses.
    * Record each panel's role, core answer, evidence, assumptions, risks, and recommended action.
    * If some panels fail but at least one useful response exists, continue and note the failed panels internally.
    * If all panels fail, use a single-agent fallback and say Fusion could not be completed.
 
-6. Judge comparatively.
+7. Judge comparatively.
    * Produce an internal structured analysis with:
      * `consensus`
      * `contradictions`
@@ -106,7 +115,7 @@ If subagent tools are not already exposed and `tool_search` is available, search
      * `rejected_or_uncertain_claims`
    * Compare evidence quality, assumptions, and user constraints. Do not simply summarize.
 
-7. Synthesize the final answer.
+8. Synthesize the final answer.
    * Lead with the conclusion.
    * Explain the reasoning only as much as the user needs.
    * Surface important uncertainty, failure, or source caveats.
@@ -118,6 +127,7 @@ If subagent tools are not already exposed and `tool_search` is available, search
 * Partial panel failure: continue if at least one panel produced useful work.
 * Judge schema failure: manually judge from panel responses and mention uncertainty only if it affects the user.
 * No subagent tool: say true parallel Fusion is unavailable in this environment, then either ask to proceed with a fallback or run a clearly labeled single-agent approximation if the user needs progress.
+* Requested model unavailable: use the closest host-supported model only if the user allowed approximation; otherwise state that the requested model cannot be used in this runtime and ask for permission to continue with available models.
 * Nested subagent environment: if running inside a spawned subagent and no further subagent spawning is available, treat this as expected recursion protection and use the no-subagent fallback.
 * Unsafe or impossible request: refuse or narrow the task according to the governing safety and project rules.
 

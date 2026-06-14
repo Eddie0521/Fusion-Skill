@@ -26,6 +26,8 @@ OpenRouter exposes one pipeline through multiple surfaces:
 
 For this Codex skill, mirror the behavior as an orchestration pattern rather than an API call.
 
+In non-OpenRouter agent runtimes, treat `analysis_models` as a provider-agnostic panel model plan. Default to the current model when the user does not specify models; honor user-specified models when the runtime supports them.
+
 ## Config Concepts To Mirror
 
 * `analysis_models`: panel participants. OpenRouter allows 1-8 models.

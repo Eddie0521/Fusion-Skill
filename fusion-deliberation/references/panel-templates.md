@@ -19,6 +19,9 @@ Deliverable:
 Constraints:
 {language, format, safety, sources, project rules, time, tools}
 
+Model plan:
+{requested and resolved model for this panel member, or inherit_current_model}
+
 Panel rules:
 - Work independently.
 - Do not invoke Fusion.
@@ -78,6 +81,9 @@ You are one panel member in a Fusion-style deliberation run.
 Role:
 {role_name}
 
+Model:
+{requested_model_or_inherit_current_model}
+
 Lens:
 {role_lens}
 
@@ -108,7 +114,7 @@ After collecting panel responses, create this internal analysis:
   "consensus": [
     {
       "point": "...",
-      "supporting_panels": ["..."],
+      "supporting_panels": ["panel role and model"],
       "confidence": "high|medium|low"
     }
   ],
@@ -116,7 +122,7 @@ After collecting panel responses, create this internal analysis:
     {
       "topic": "...",
       "stances": [
-        { "panel": "...", "stance": "...", "evidence_quality": "high|medium|low" }
+        { "panel": "...", "model": "...", "stance": "...", "evidence_quality": "high|medium|low" }
       ],
       "judge_resolution": "..."
     }
@@ -124,13 +130,14 @@ After collecting panel responses, create this internal analysis:
   "partial_coverage": [
     {
       "point": "...",
-      "covered_by": ["..."],
+      "covered_by": ["panel role and model"],
       "why_it_matters": "..."
     }
   ],
   "unique_insights": [
     {
       "panel": "...",
+      "model": "...",
       "insight": "...",
       "adopt": true
     }
@@ -150,6 +157,13 @@ After collecting panel responses, create this internal analysis:
   "rejected_or_uncertain_claims": [
     {
       "claim": "...",
+      "reason": "..."
+    }
+  ],
+  "model_failures": [
+    {
+      "requested_model": "...",
+      "resolved_model": "...",
       "reason": "..."
     }
   ]
