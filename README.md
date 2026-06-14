@@ -4,7 +4,7 @@
 
 # Fusion
 
-An open agent skill that brings [OpenRouter Fusion](https://openrouter.ai/docs/features/fusion)-style multi-agent deliberation to any coding agent.
+An open agent skill that brings [OpenRouter Fusion](https://openrouter.ai/blog/announcements/fusion-beats-frontier/)-style multi-agent deliberation to any coding agent.
 
 Multiple independent subagents analyze your task in parallel, a judge compares their responses, and the final answer is synthesized from the strongest reasoning across all perspectives.
 
@@ -29,15 +29,15 @@ Works with any agent that supports the [Agent Skills](https://agentskills.io) sp
 ## Install
 
 ```bash
-npx skills add acumen7/Fusion-Skill
+npx skills add Eddie0521/Fusion-Skill
 ```
 
 Or install for a specific agent:
 
 ```bash
-npx skills add acumen7/Fusion-Skill -a claude-code
-npx skills add acumen7/Fusion-Skill -a codex
-npx skills add acumen7/Fusion-Skill -a opencode
+npx skills add Eddie0521/Fusion-Skill -a claude-code
+npx skills add Eddie0521/Fusion-Skill -a codex
+npx skills add Eddie0521/Fusion-Skill -a opencode
 ```
 
 ### Manual Install
@@ -135,7 +135,7 @@ skills/
 
 ## Credits
 
-Inspired by [OpenRouter Fusion](https://openrouter.ai/docs/features/fusion). This skill mirrors publicly documented behavior and does not claim parity with unpublished internals.
+Inspired by [OpenRouter Fusion](https://openrouter.ai/blog/announcements/fusion-beats-frontier/). This skill mirrors publicly documented behavior and does not claim parity with unpublished internals.
 
 ## License
 

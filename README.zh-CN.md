@@ -4,7 +4,7 @@
 
 # Fusion
 
-一个开放的 Agent Skill，将 [OpenRouter Fusion](https://openrouter.ai/docs/features/fusion) 风格的多智能体审议引入任何编程代理。
+一个开放的 Agent Skill，将 [OpenRouter Fusion](https://openrouter.ai/blog/announcements/fusion-beats-frontier/) 风格的多智能体审议引入任何编程代理。
 
 多个独立子代理并行分析你的任务，评审者比较它们的回答，最终答案从所有视角中最强的推理综合而来。
 
@@ -29,15 +29,15 @@
 ## 安装
 
 ```bash
-npx skills add acumen7/Fusion-Skill
+npx skills add Eddie0521/Fusion-Skill
 ```
 
 或为特定代理安装：
 
 ```bash
-npx skills add acumen7/Fusion-Skill -a claude-code
-npx skills add acumen7/Fusion-Skill -a codex
-npx skills add acumen7/Fusion-Skill -a opencode
+npx skills add Eddie0521/Fusion-Skill -a claude-code
+npx skills add Eddie0521/Fusion-Skill -a codex
+npx skills add Eddie0521/Fusion-Skill -a opencode
 ```
 
 ### 手动安装
@@ -135,7 +135,7 @@ skills/
 
 ## 致谢
 
-灵感来自 [OpenRouter Fusion](https://openrouter.ai/docs/features/fusion)。本 skill 基于公开文档行为实现，不声称与未公开的内部实现完全一致。
+灵感来自 [OpenRouter Fusion](https://openrouter.ai/blog/announcements/fusion-beats-frontier/)。本 skill 基于公开文档行为实现，不声称与未公开的内部实现完全一致。
 
 ## 许可证
 
