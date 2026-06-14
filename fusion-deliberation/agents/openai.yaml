@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fusion Deliberation"
+  short_description: "Parallel subagent judging for complex tasks"
+  default_prompt: "Use $fusion-deliberation to analyze this complex task with parallel subagents and a comparative judge."
