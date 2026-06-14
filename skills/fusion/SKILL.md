@@ -1,5 +1,5 @@
 ---
-name: fusion-deliberation
+name: fusion
 description: OpenRouter Fusion-style deliberation for complex tasks that benefit from independent parallel subagents and comparative judging. Use when the user explicitly asks for Fusion, OpenRouter Fusion, parallel subagents, panel review, multi-agent deliberation, judge synthesis, or when complex research, architecture, product, paper review, high-stakes reasoning, critique, or multi-sided comparison would be materially improved by fan-out, collect, judge, and final synthesis.
 ---
 
@@ -7,7 +7,7 @@ description: OpenRouter Fusion-style deliberation for complex tasks that benefit
 
 ## Overview
 
-Run a high-fidelity OpenRouter Fusion-style orchestration pattern inside Codex:
+Run a high-fidelity OpenRouter Fusion-style orchestration pattern in any agent runtime that supports subagent spawning:
 
 ```text
 route -> fan out -> collect -> judge comparatively -> synthesize final answer
@@ -22,7 +22,7 @@ This skill mirrors OpenRouter's publicly documented behavior, not private intern
 Read only the files needed for the task:
 
 * Read `references/panel-templates.md` before running a panel. It contains task packets, panel roles, subagent prompts, and judge schemas.
-* Read `references/model-selection.md` whenever the user names models, asks for a cheaper/faster/stronger panel, or runs this skill outside Codex.
+* Read `references/model-selection.md` whenever the user names models, asks for a cheaper/faster/stronger panel, or the host runtime does not support built-in model routing.
 * Read `references/openrouter-fusion.md` when the user asks about OpenRouter parity, API details, failure behavior, recursion protection, or why this workflow works.
 
 ## Use Decision
@@ -95,8 +95,8 @@ If subagent tools are not already exposed and `tool_search` is available, search
 5. Spawn panel subagents in parallel when available.
    * Use independent prompts.
    * Prefer no model override unless the user requested one, the host runtime requires one, or the resolved model plan requires one.
-   * Use `fork_context=false` by default to reduce cross-contamination; pass only the task packet.
-   * Use `fork_context=true` only when the panel needs substantial local conversation or repo context that cannot be compactly restated.
+   * By default, pass only the task packet to each subagent — do not share conversation history or other panel outputs (reduces cross-contamination).
+   * Pass substantial local conversation or repo context only when the panel cannot do its job without it and that context cannot be compactly restated in the task packet.
    * For coding edits, split disjoint write scopes. Otherwise keep panel work read-only and let the main agent integrate.
 
 6. Collect responses.

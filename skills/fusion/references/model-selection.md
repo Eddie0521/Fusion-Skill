@@ -1,6 +1,6 @@
 # Model Selection
 
-Use this reference whenever the user names panel models, asks for a cheaper/faster/stronger panel, or runs Fusion Deliberation outside Codex.
+Use this reference whenever the user names panel models, asks for a cheaper/faster/stronger panel, or the host runtime does not support built-in model routing.
 
 ## Default
 
